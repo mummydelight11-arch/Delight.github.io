@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alex Designs – Graphic Designer & Frontend Developer</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap');
+    :root {
+      --bg: #0b0b11;
+      --card: rgba(255,255,255,0.04);
+      --border: rgba(255,255,255,0.1);
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --primary: #8b5cf6;
+      --secondary: #ec4899;
+      --accent: #22d3ee;
+    }
+    * {margin: 0; padding: 0; box-sizing: border-box; font-family: 'Sora', sans-serif;}
+    html {scroll-behavior: smooth;}
+    body {background: var(--bg); color: var(--text); overflow-x: hidden;}
+
+    /* Animated Gradient BG */
+    body::before {
+      content: ''; position: fixed; top: -50%; left: -50%; width: 200%; height: 200%;
+      background: conic-gradient(from 180deg at 50% 50%, #8b5cf6 0deg, #ec4899 120deg, #22d3ee 240deg, #8b5cf6 360deg);
+      animation: rotate 20s linear infinite; opacity: 0.15; z-index: -2; filter: blur(100px);
+    }
+    @keyframes rotate {to {transform: rotate(360deg);}}
+   .container {max-width: 1200px; margin: 0 auto; padding: 0 24px;}
+
+    /* Glass */
+   .glass {
+      background: var(--card); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border); border-radius: 24px;
+    }
+
+    /* Header */
+    header {position: fixed; top: 0; width: 100%; padding: 20px 0; z-index: 100;}
+    header .glass {padding: 12px 24px; display: flex; justify-content: space-between; align-items: center;}
+   .logo {font-weight: 800; font-size: 1.4rem; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;}
+   .nav {display: flex; gap: 32px;}
+   .nav a {color: var(--muted); text-decoration: none; font-weight: 500; transition: 0.3s;}
+   .nav a:hover {color: var(--text);}
+   .btn {background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 12px 24px; border-radius: 50px; text-decoration: none; font-weight: 600; border: none; cursor: pointer; transition: 0.3s; display: inline-block;}
+   .btn:hover {transform: translateY(-3px); box-shadow: 0 15px 30px rgba(139, 92, 246, 0.35);}
+   .btn-outline {background: transparent; border: 1px solid var(--border); color: var(--text);}
+   .btn-outline:hover {background: var(--card); border-color: var(--primary);}
+
+    /* Hero */
+   .hero {min-height: 100vh; display: flex; align-items: center; padding: 140px 0 80px;}
+   .hero-grid {display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 80px; align-items: center;}
+   .hero h1 {font-size: 4.5rem; font-weight: 800; line-height: 1.05; margin-bottom: 24px;}
+   .hero h1 span {background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-size: 200% 200%; animation: gradient 4s ease infinite;}
+    @keyframes gradient {0%,100% {background-position: 0% 50%;} 50% {background-position: 100% 50%;}}
+   .hero p {font-size: 1.25rem; color: var(--muted); margin-bottom: 40px; max-width: 520px;}
+   .hero-img {position: relative;}
+   .hero-img img {width: 100%; border-radius: 24px; border: 1px solid var(--border);}
+   .float-card {position: absolute; padding: 16px 20px; border-radius: 16px; font-weight: 600; font-size: 0.9rem;}
+   .float-1 {top: -20px; right: -20px; background: rgba(139, 92, 246, 0.2); border: 1px solid rgba(139, 92, 246, 0.3);}
+   .float-2 {bottom: -20px; left: -20px; background: rgba(236, 72, 153, 0.2); border: 1px solid rgba(236, 72, 153, 0.3);}
+
+    /* Sections */
+    section {padding: 120px 0;}
+   .section-head {text-align: center; margin-bottom: 70px;}
+   .section-head h2 {font-size: 3rem; font-weight: 800; margin-bottom: 16px;}
+   .section-head p {color: var(--muted); font-size: 1.15rem; max-width: 600px; margin: 0 auto;}
+
+    /* Services */
+   .services {display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;}
+   .service {padding: 40px; transition: 0.4s;}
+   .service:hover {transform: translateY(-10px); border-color: rgba(139, 92, 246, 0.4);}
+   .service-icon {width: 60px; height: 60px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin-bottom: 24px; background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(236, 72, 153, 0.2));}
+   .service h3 {font-size: 1.5rem; margin-bottom: 12px;}
+   .service p {color: var(--muted);}
+
+    /* Work */
+   .work-grid {display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 32px;}
+   .work-card {overflow: hidden; transition: 0.4s; padding: 0;}
+   .work-card:hover {transform: translateY(-10px); border-color: rgba(34, 211, 238, 0.4);}
+   .work-card img {width: 100%; height: 260px; object-fit: cover;}
+   .work-content {padding: 28px;}
+   .work-tags {display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap;}
+   .work-tag {background: rgba(34, 211, 238, 0.15); color: var(--accent); padding: 6px 14px; border-radius: 50px; font-size: 0.8rem; font-weight: 500;}
+   .work-card h3 {font-size: 1.5rem; margin-bottom: 10px;}
+   .work-card p {color: var(--muted); margin-bottom: 20px;}
+
+    /* Tools */
+   .tools {display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: 50px;}
+   .tool {padding: 14px 24px; border-radius: 50px; background: var(--card); border: 1px solid var(--border); font-weight: 500; transition: 0.3s;}
+   .tool:hover {border-color: var(--primary); transform: translateY(-3px);}
+
+    /* CTA */
+   .cta {text-align: center;}
+   .cta-box {padding: 80px 40px; max-width: 800px; margin: 0 auto;}
+   .cta-box h2 {font-size: 3rem; font-weight: 800; margin-bottom: 20px;}
+   .cta-box p {color: var(--muted); font-size: 1.2rem; margin-bottom: 40px;}
+
+    /* Footer */
+    footer {padding: 60px 0 40px; border-top: 1px solid var(--border); text-align: center; color: var(--muted);}
+   .socials {display: flex; gap: 24px; justify-content: center; margin-bottom: 24px;}
+   .socials a {color: var(--muted); text-decoration: none; transition: 0.3s;}
+   .socials a:hover {color: var(--secondary);}
+
+    @media (max-width: 900px) {
+     .hero-grid {grid-template-columns: 1fr; text-align: center;}
+     .hero h1 {font-size: 3rem;}
+     .hero-img {order: -1; max-width: 400px; margin: 0 auto;}
+     .nav {display: none;}
+     .float-1, .float-2 {display: none;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="glass">
+        <nav>
+          <div class="logo">Alex.Studio</div>
+          <div class="nav">
+            <a href="#services">Services</a>
+            <a href="#work">Work</a>
+            <a href="#tools">Tools</a>
+            <a href="#contact">Contact</a>
+          </div>
+          <a href="https://wa.me/2347073169567?text=Hi%20Alex,%20I%20need%20a%20website%20and%20design" class="btn" target="_blank">Let's Talk</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <h1>Designer Who <span>Codes</span> & Coder Who <span>Designs</span></h1>
+          <p>I'm Delight. I craft brand identities that stick and build web apps that convert. From Figma to frontend, I handle the full journey. Based in Lagos, available worldwide.</p>
+          <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+            <a href="#work" class="btn">View My Work</a>
+            <a href="https://wa.me/2347073169567?text=Hi%20Alex,%20I%20saw%20your%20portfolio" class="btn btn-outline" target="_blank">WhatsApp Me</a>
+          </div>
+          <p style="margin-top: 32px; color: var(--muted); font-size: 0.95rem;">Exodus 35:35 – Filled with skill, intelligence, knowledge</p>
+        </div>
+        <div class="hero-img">
+          <img src="dee.jpg alt="Designer at work">
+          <div class="float-card float-1 glass">🎨 Figma Expert</div>
+          <div class="float-card float-2 glass">⚡ React Developer</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <div class="section-head">
+        <h2>What I Do Best</h2>
+        <p>Strategy, design, and code. One person, no miscommunication.</p>
+      </div>
+      <div class="services">
+        <div class="service glass">
+          <div class="service-icon">🎨</div>
+          <h3>Brand & Product Design</h3>
+          <p>Logos, flyers, social media kits, UI/UX for web & mobile. I design for humans first, pixels second. Tools: Figma, Photoshop, Illustrator.</p>
+        </div>
+        <div class="service glass">
+          <div class="service-icon">💻</div>
+          <h3>Frontend Development</h3>
+          <p>Pixel-perfect websites with HTML, CSS, JavaScript, React. Fast, responsive, SEO-ready. No more “designer vs dev” drama.</p>
+        </div>
+        <div class="service glass">
+          <div class="service-icon">🚀</div>
+          <h3>Web App Clones</h3>
+          <p>Twitter, WhatsApp, E-commerce, Church apps. Full logic with localStorage or Firebase. Perfect for MVPs and practice.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="container">
+      <div class="section-head">
+        <h2>Featured Projects</h2>
+        <p>Real work for real clients. Each project solved a problem.</p>
+      </div>
+      <div class="work-grid">
+        <div class="work-card glass">
+          <img src="glow body.jpg" alt="E-commerce Project">
+          <div class="work-content">
+            <div class="work-tags">
+              <span class="work-tag">UI Design</span>
+              <span class="work-tag">React</span>
+              <span class="work-tag">Paystack</span>
+            </div>
+            <h3>GlowBody NG – Sales Page</h3>
+            <p>High-converting landing page for skincare brand. WhatsApp order integration + countdown timer. Result: 300+ sales in 14 days.</p>
+            <a href="#" class="btn">Case Study</a>
+          </div>
+        </div>
+        <div class="work-card glass">
+          <img src="tithe.jpg" alt="Dashboard App">
+          <div class="work-content">
+            <div class="work-tags">
+              <span class="work-tag">JavaScript</span>
+              <span class="work-tag">Dashboard</span>
+              <span class="work-tag">Charts.js</span>
+            </div>
+            <h3>TitheTracker for Churches</h3>
+            <p>10% auto-calculator with history + WhatsApp share. Now used by 3 churches in Lekki. Pastors love the simplicity.</p>
+            <a href="#" class="btn">Live Demo</a>
+          </div>
+        </div>
+        <div class="work-card glass">
+          <img src="naija.jpg" alt="Social App">
+          <div class="work-content">
+            <div class="work-tags">
+              <span class="work-tag">HTML/CSS</span>
+              <span class="work-tag">JavaScript</span>
+              <span class="work-tag">localStorage</span>
+            </div>
+            <h3>NaijaTalk – Twitter Clone</h3>
+            <p>Post, like, delete, share to WhatsApp. Built in 48hrs to prove speed. Perfect for developers learning CRUD.</p>
+            <a href="#" class="btn">View Code</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tools">
+    <div class="container">
+      <div class="section-head">
+        <h2>My Toolbox</h2>
+        <p>Design + Code. These are my daily drivers.</p>
+      </div>
+      <div class="tools">
+        <div class="tool glass">Figma</div>
+        <div class="tool glass">Photoshop</div>
+        <div class="tool glass">Illustrator</div>
+        <div class="tool glass">HTML5</div>
+        <div class="tool glass">CSS3</div>
+        <div class="tool glass">JavaScript</div>
+        <div class="tool glass">React</div>
+        <div class="tool glass">Tailwind</div>
+        <div class="tool glass">GitHub</div>
+        <div class="tool glass">Netlify</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="cta">
+        <div class="cta-box glass">
+          <h2>Have a Project? Let's Build It.</h2>
+          <p>I’m currently taking on 2 new clients for Q1 2026. If you need a website, brand design, or web app, I reply within 2 hours.<br>Philippians 4:13 – I can do all things through Christ.</p>
+          <a href="https://wa.me/2347073169567?text=Hi%20Alex,%20I%20need:%20___%20My%20budget:%20___" class="btn" target="_blank">💬 Message Me on WhatsApp</a>
+          <p style="margin-top: 24px; color: var(--muted);">Or email: chukwunyeredelight0@gmail.com</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="socials">
+        <a href="https://dribbble.com" target="_blank">Dribbble</a>
+        <a href="https://behance.net" target="_blank">Behance</a>
+        <a href="https://github.com" target="_blank">GitHub</a>
+        <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+        <a href="https://instagram.com" target="_blank">Instagram</a>
+      </div>
+      <p>© 2026 Delight.Studio – Designed & Coded in Lagos, Nigeria 🇳🇬</p>
+    </div>
+  </footer>
+</body>
+</html>
